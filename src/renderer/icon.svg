@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-labelledby="title">
+  <title id="title">Open Bridge</title>
+  <rect x="24" y="24" width="464" height="464" rx="108" fill="#102640"/>
+  <!-- Bridge arch -->
+  <path d="M80 300 C170 145 342 145 432 300" fill="none" stroke="#FFFFFF" stroke-width="38" stroke-linecap="round"/>
+  <!-- Suspension cables -->
+  <path d="M176 228 V284" stroke="#7DD3FC" stroke-width="16" stroke-linecap="round"/>
+  <path d="M256 202 V278" stroke="#7DD3FC" stroke-width="16" stroke-linecap="round"/>
+  <path d="M336 228 V284" stroke="#7DD3FC" stroke-width="16" stroke-linecap="round"/>
+  <!-- Deck, open in the middle -->
+  <path d="M80 300 H220" stroke="#FFFFFF" stroke-width="36" stroke-linecap="round"/>
+  <path d="M292 300 H432" stroke="#FFFFFF" stroke-width="36" stroke-linecap="round"/>
+  <!-- Endpoints and centre hub -->
+  <circle cx="256" cy="300" r="19" fill="#38BDF8" stroke="#FFFFFF" stroke-width="11"/>
+  <circle cx="80" cy="300" r="40" fill="#38BDF8" stroke="#FFFFFF" stroke-width="14"/>
+  <circle cx="432" cy="300" r="40" fill="#F59E0B" stroke="#FFFFFF" stroke-width="14"/>
+</svg>

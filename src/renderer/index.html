@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:;"
+    />
+    <title>Open Bridge</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="page">
+      <header class="page-header">
+        <div class="brand">
+          <img class="app-icon" src="./icon.svg" alt="" width="52" height="52" />
+          <div>
+            <h1 data-i18n="title">Open Bridge</h1>
+            <p class="muted" data-i18n="subtitle"></p>
+          </div>
+        </div>
+        <label class="language-field">
+          <span data-i18n="language">اللغة / Language</span>
+          <select id="languageSelect" aria-label="Language">
+            <option value="ar">العربية</option>
+            <option value="en">English</option>
+          </select>
+        </label>
+      </header>
+
+      <p id="appStatus" class="status" role="status" aria-live="polite"></p>
+      <p id="errorBox" class="error-box" role="alert" hidden></p>
+
+      <section class="card" aria-labelledby="endpointHeading">
+        <h2 id="endpointHeading" data-i18n="endpointTitle"></h2>
+        <p class="muted" data-i18n="endpointHelp"></p>
+        <div class="endpoint-row">
+          <code id="endpointValue" dir="ltr">http://127.0.0.1:&lt;free-port&gt;/v1</code>
+          <button id="copyEndpointBtn" class="button secondary" type="button" data-i18n="copy"></button>
+        </div>
+        <p class="server-line">
+          <span id="serverDot" class="dot" aria-hidden="true"></span>
+          <span id="serverStatus"></span>
+        </p>
+      </section>
+
+      <section class="card" aria-labelledby="modelsHeading">
+        <h2 id="modelsHeading" data-i18n="modelsTitle"></h2>
+        <p class="muted" data-i18n="modelsHelp"></p>
+        <p class="muted small upstream-line">
+          <span data-i18n="upstream"></span>:
+          <code id="upstreamValue" dir="ltr">—</code>
+        </p>
+        <div class="actions models-actions">
+          <button id="fetchModelsBtn" class="button primary" type="button" data-i18n="fetchModels"></button>
+          <span class="muted selected-model">
+            <span data-i18n="selectedModel"></span>:
+            <code id="selectedModelValue" dir="ltr">—</code>
+          </span>
+        </div>
+        <p id="modelsEmpty" class="muted"></p>
+        <div id="modelsList" class="model-groups"></div>
+      </section>
+
+      <section class="card" aria-labelledby="keyHeading">
+        <h2 id="keyHeading" data-i18n="keyTitle"></h2>
+        <p class="muted" data-i18n="localKeyHelp"></p>
+        <div class="endpoint-row">
+          <code id="localKeyValue" dir="ltr">open-bridge-local</code>
+          <button id="copyLocalKeyBtn" class="button secondary" type="button" data-i18n="copyKey"></button>
+        </div>
+      </section>
+
+      <section class="card" aria-labelledby="testHeading">
+        <h2 id="testHeading" data-i18n="testTitle"></h2>
+        <p class="muted" data-i18n="testHelp"></p>
+        <div class="field">
+          <label for="testMessage" data-i18n="testMessage"></label>
+          <textarea id="testMessage" rows="4"></textarea>
+        </div>
+        <div class="actions">
+          <button id="sendTestBtn" class="button primary" type="button" data-i18n="sendTest"></button>
+        </div>
+        <div id="testResponseWrap" hidden>
+          <h3 data-i18n="reply"></h3>
+          <pre id="testResponse"></pre>
+        </div>
+      </section>
+    </main>
+    <script type="module" src="./renderer.js"></script>
+  </body>
+</html>

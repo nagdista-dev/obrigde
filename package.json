@@ -1,0 +1,62 @@
+{
+  "name": "open-bridge",
+  "version": "0.1.0",
+  "license": "MIT",
+  "author": {
+    "name": "Mahmoud Elnagdy"
+  },
+  "homepage": "https://github.com/nagdista-dev/open-bridge#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/nagdista-dev/open-bridge.git"
+  },
+  "bugs": {
+    "url": "https://github.com/nagdista-dev/open-bridge/issues"
+  },
+  "desktopName": "open-bridge.desktop",
+  "description": "Local OpenAI-compatible bridge from any client app to free models (Ollama, OpenCode, or any OpenAI-compatible provider)",
+  "main": "dist/main/main.js",
+  "type": "commonjs",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "start": "node scripts/start.mjs",
+    "test": "npm run build && node --test tests/server.test.cjs tests/modelCatalog.test.cjs tests/configStore.test.cjs",
+    "pack:linux": "npm run build && electron-builder --linux AppImage",
+    "install:desktop": "bash scripts/install-desktop-entry.sh",
+    "typecheck": "tsc -p tsconfig.main.json --noEmit && tsc -p tsconfig.renderer.json --noEmit"
+  },
+  "build": {
+    "appId": "com.openbridge.app",
+    "productName": "Open Bridge",
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "dist/**",
+      "assets/icon.png",
+      "package.json"
+    ],
+    "linux": {
+      "target": [
+        "AppImage"
+      ],
+      "category": "Utility",
+      "desktop": {
+        "entry": {
+          "Name": "Open Bridge",
+          "Icon": "open-bridge",
+          "StartupWMClass": "open-bridge",
+          "Categories": "Utility;Network;"
+        }
+      },
+      "syncDesktopName": true
+    }
+  },
+  "dependencies": {},
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "electron": "^37.0.0",
+    "electron-builder": "^26.0.0",
+    "typescript": "^5.8.0"
+  }
+}

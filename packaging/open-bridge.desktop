@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Version=1.0
+Name=Open Bridge
+Comment=Local OpenAI-compatible bridge to free models
+Exec=__OPEN_BRIDGE_LAUNCHER__
+Icon=open-bridge
+Terminal=false
+Categories=Utility;Network;
+StartupWMClass=open-bridge
+Keywords=AI;OpenCode;endpoint;models;

@@ -1,0 +1,137 @@
+# Open Bridge
+
+[![CI](https://github.com/nagdista-dev/open-bridge/actions/workflows/ci.yml/badge.svg)](https://github.com/nagdista-dev/open-bridge/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+
+Open Bridge is a local Linux desktop app that lets any app use free AI
+models through one local OpenAI-compatible endpoint — no paid provider
+API required for the free/local routes it bridges.
+
+It gives your client app exactly three things to copy:
+
+1. **Address** — a local endpoint such as `http://127.0.0.1:18080/v1`
+2. **Model** — a free model name (from Ollama, OpenCode, or your
+   configured upstream provider)
+3. **API key** — a local key the bridge replaces with the real upstream
+   key before sending
+
+![Open Bridge GUI](docs/assets/screenshot.png)
+
+## How it works
+
+Open Bridge runs a small server on `127.0.0.1` (preferred port `18080`;
+if taken, another free port — the GUI always shows the actual address
+to copy). Point any OpenAI-compatible client at that address and send
+requests as usual. Routing is by model name:
+
+- `opencode/<model>` — executed through your installed OpenCode CLI,
+  including the free models available inside OpenCode
+  (for example `opencode/big-pickle`).
+- `ollama/<model>` — forwarded to your local Ollama
+  (`http://127.0.0.1:11434/v1`) with the bare model id.
+- anything else — forwarded transparently to the upstream provider
+  configured at launch (for example Groq), with its API key injected.
+
+Models load automatically in the GUI, grouped by category (Ollama,
+OpenCode, upstream). Groups can be collapsed, and that state is
+remembered across launches. Streaming (`stream: true`) is supported.
+
+## Download (AppImage)
+
+From the [latest release](https://github.com/nagdista-dev/open-bridge/releases/latest):
+
+```bash
+chmod +x "Open Bridge-0.1.0.AppImage"
+./"Open Bridge-0.1.0.AppImage"
+```
+
+Linux x86_64, Ubuntu first. The AppImage is unsigned; your desktop may
+ask you to confirm running an app from a download — that is normal for
+community releases. Verify downloads with `SHA256SUMS.txt` from the
+same release.
+
+## Run from source
+
+Requires Linux, Node.js 20+, and npm:
+
+```bash
+npm ci
+npm start
+```
+
+The upstream provider defaults to a local Ollama endpoint
+(`http://127.0.0.1:11434/v1`, no key needed). To use another free
+provider, set it at launch:
+
+```bash
+OPEN_BRIDGE_UPSTREAM_BASE_URL=https://api.groq.com/openai/v1 \
+OPEN_BRIDGE_UPSTREAM_API_KEY=your-key \
+npm start
+```
+
+OpenCode models are found automatically (Rune CLI directory,
+`~/.opencode/bin/opencode`, or `opencode`/`opencode-cli` in your PATH).
+Set `OPENCODE_CLI_PATH=/path/to/opencode-cli` to override discovery.
+
+Then, in your client app:
+
+1. **Address** — paste the local endpoint copied from Open Bridge.
+2. **Model** — paste a copied model name (exact slug, e.g.
+   `opencode/big-pickle` or `ollama/qwen2.5:3b`).
+3. **API key** — paste the local key copied from Open Bridge
+   (`open-bridge-local`).
+
+## App icon in the dock (source runs)
+
+When running from source, install the local desktop entry and icon
+once so GNOME shows the Open Bridge icon instead of the default
+Electron icon:
+
+```bash
+npm run install:desktop
+```
+
+Then restart the app.
+
+## Privacy
+
+- The bridge binds to `127.0.0.1` only; it is not reachable from the
+  network.
+- Nothing is uploaded or synced. Requests go only to the provider
+  routes above.
+- The upstream API key comes from a launch environment variable. It is
+  never shown in the GUI, logged, or written to the settings file.
+- The settings file (selected model, language, collapsed groups) lives
+  in your Electron user-data directory (normally
+  `~/.config/open-bridge/config.json`).
+
+See [SECURITY.md](SECURITY.md) for reporting vulnerabilities.
+
+## Troubleshooting
+
+- **Port already in use** — normal: Open Bridge falls back to another
+  free port. Always copy the address shown in the app.
+- **`npm start` shows a sandbox-helper warning** — Electron's
+  `chrome-sandbox` helper is not setuid-root after a user `npm install`.
+  The launcher falls back to `--no-sandbox` for source runs. Fix it once
+  with `sudo chown root:root node_modules/electron/dist/chrome-sandbox && sudo chmod 4755 node_modules/electron/dist/chrome-sandbox`,
+  or just use the AppImage.
+- **No models listed** — Ollama may not be running and the OpenCode CLI
+  may not be installed/found. The endpoint and key are still shown;
+  start Ollama (`ollama serve`) or install OpenCode, then reopen the app.
+- **GPU/VSync errors in the terminal** — harmless graphics-driver noise
+  from Electron; the app still runs.
+
+## Development
+
+```bash
+npm test          # unit + bridge tests (fake upstreams, no network)
+npm run typecheck
+npm run pack:linux
+```
+
+See [CONTRIBUTING.md](CONTRIBUTING.md) and `docs/ARCHITECTURE.md`.
+
+## License
+
+[MIT](LICENSE)
