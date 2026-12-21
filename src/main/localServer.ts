@@ -209,7 +209,7 @@ export function createLocalServer(options: LocalServerOptions): LocalServerHandl
               id: model.id,
               object: 'model',
               created: 0,
-              owned_by: model.group ?? 'open-bridge',
+              owned_by: model.group ?? 'obrigde',
               ...(model.group ? { group: model.group } : {}),
             })),
           });
@@ -220,7 +220,7 @@ export function createLocalServer(options: LocalServerOptions): LocalServerHandl
           sendOpenAiError(
             response,
             503,
-            'No upstream provider is available in Open Bridge. Launch it with an upstream configured.',
+            'No upstream provider is available in OBridge. Launch it with an upstream configured.',
           );
           return;
         }
@@ -262,7 +262,7 @@ export function createLocalServer(options: LocalServerOptions): LocalServerHandl
         sendOpenAiError(
           response,
           503,
-          'No upstream provider is available in Open Bridge. Launch it with an upstream configured.',
+          'No upstream provider is available in OBridge. Launch it with an upstream configured.',
         );
         return;
       }

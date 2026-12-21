@@ -1,19 +1,19 @@
 {
-  "name": "open-bridge",
+  "name": "obrigde",
   "version": "0.1.0",
   "license": "MIT",
   "author": {
     "name": "Mahmoud Elnagdy"
   },
-  "homepage": "https://github.com/nagdista-dev/open-bridge#readme",
+  "homepage": "https://github.com/nagdista-dev/obrigde#readme",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/nagdista-dev/open-bridge.git"
+    "url": "git+https://github.com/nagdista-dev/obrigde.git"
   },
   "bugs": {
-    "url": "https://github.com/nagdista-dev/open-bridge/issues"
+    "url": "https://github.com/nagdista-dev/obrigde/issues"
   },
-  "desktopName": "open-bridge.desktop",
+  "desktopName": "obrigde.desktop",
   "description": "Local OpenAI-compatible bridge from any client app to free models (Ollama, OpenCode, or any OpenAI-compatible provider)",
   "main": "dist/main/main.js",
   "type": "commonjs",
@@ -26,9 +26,9 @@
     "typecheck": "tsc -p tsconfig.main.json --noEmit && tsc -p tsconfig.renderer.json --noEmit"
   },
   "build": {
-    "appId": "com.openbridge.app",
-    "productName": "Open Bridge",
-    "artifactName": "open-bridge-${version}-x86_64.AppImage",
+    "appId": "com.obridge.app",
+    "productName": "OBridge",
+    "artifactName": "obrigde-${version}-x86_64.AppImage",
     "directories": {
       "output": "release"
     },
@@ -44,9 +44,9 @@
       "category": "Utility",
       "desktop": {
         "entry": {
-          "Name": "Open Bridge",
-          "Icon": "open-bridge",
-          "StartupWMClass": "open-bridge",
+          "Name": "OBridge",
+          "Icon": "obrigde",
+          "StartupWMClass": "obrigde",
           "Categories": "Utility;Network;"
         }
       },

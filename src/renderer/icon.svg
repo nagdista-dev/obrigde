@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-labelledby="title">
-  <title id="title">Open Bridge</title>
+  <title id="title">OBridge</title>
   <rect x="24" y="24" width="464" height="464" rx="108" fill="#102640"/>
   <!-- Bridge arch -->
   <path d="M80 300 C170 145 342 145 432 300" fill="none" stroke="#FFFFFF" stroke-width="38" stroke-linecap="round"/>

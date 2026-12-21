@@ -201,7 +201,7 @@ export async function runOpencodeModel(options: {
   if (!binary) {
     throw new Error('OpenCode CLI was not found on this machine.');
   }
-  const cwd = options.cwd ?? path.join(os.tmpdir(), 'open-bridge-opencode');
+  const cwd = options.cwd ?? path.join(os.tmpdir(), 'obrigde-opencode');
   mkdirSync(cwd, { recursive: true });
 
   let stdout = '';
@@ -216,7 +216,7 @@ export async function runOpencodeModel(options: {
         'json',
         '--archived',
         '--title',
-        'Open Bridge',
+        'OBridge',
         options.prompt,
       ],
       { cwd, timeoutMs: options.timeoutMs ?? 300_000 },

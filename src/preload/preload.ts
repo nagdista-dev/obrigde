@@ -13,7 +13,7 @@ const IPC_CHANNELS = {
   testChat: 'app:test-chat',
 } as const;
 
-contextBridge.exposeInMainWorld('openBridge', {
+contextBridge.exposeInMainWorld('obrigde', {
   getState: () => ipcRenderer.invoke(IPC_CHANNELS.getState),
   setLanguage: (language: string) => ipcRenderer.invoke(IPC_CHANNELS.setLanguage, language),
   setSelectedModel: (model: string | null) =>

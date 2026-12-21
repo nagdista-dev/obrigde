@@ -1,6 +1,6 @@
-# Contributing to Open Bridge
+# Contributing to OBridge
 
-Thanks for helping improve Open Bridge. This is a small Electron app:
+Thanks for helping improve OBridge. This is a small Electron app:
 a local OpenAI-compatible bridge server plus a vanilla TypeScript GUI.
 
 ## Development setup

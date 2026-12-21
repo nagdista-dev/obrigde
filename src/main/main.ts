@@ -31,7 +31,11 @@ let localServer: ReturnType<typeof createLocalServer> | null = null;
 const DEFAULT_UPSTREAM_BASE_URL = 'http://127.0.0.1:11434/v1';
 
 function upstreamProvider(): ProviderRecord {
-  const rawBaseUrl = (process.env.OPEN_BRIDGE_UPSTREAM_BASE_URL ?? '').trim();
+  const rawBaseUrl = (
+    process.env.OBRIDGE_UPSTREAM_BASE_URL ??
+    process.env.OPEN_BRIDGE_UPSTREAM_BASE_URL ??
+    ''
+  ).trim();
   let baseUrl = DEFAULT_UPSTREAM_BASE_URL;
   if (rawBaseUrl) {
     try {
@@ -47,7 +51,11 @@ function upstreamProvider(): ProviderRecord {
     id: 'upstream',
     name: 'Upstream',
     baseUrl,
-    apiKey: (process.env.OPEN_BRIDGE_UPSTREAM_API_KEY ?? '').trim(),
+    apiKey: (
+      process.env.OBRIDGE_UPSTREAM_API_KEY ??
+      process.env.OPEN_BRIDGE_UPSTREAM_API_KEY ??
+      ''
+    ).trim(),
   };
 }
 
@@ -157,7 +165,7 @@ function registerIpc(): void {
           method: 'POST',
           headers: {
             'Content-Type': 'application/json',
-            Authorization: 'Bearer open-bridge-local',
+            Authorization: 'Bearer obrigde-local',
             Accept: 'application/json',
           },
           body: JSON.stringify({
@@ -214,7 +222,7 @@ function createWindow(): void {
     height: 820,
     minWidth: 720,
     minHeight: 560,
-    title: 'Open Bridge',
+    title: 'OBridge',
     icon: path.join(__dirname, '../../assets/icon.png'),
     autoHideMenuBar: true,
     backgroundColor: '#f7f7f5',

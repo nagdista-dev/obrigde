@@ -7,7 +7,7 @@ const test = require('node:test');
 const { ConfigStore } = require('../dist/main/configStore.js');
 
 test('collapsed model groups persist across store instances', () => {
-  const dir = mkdtempSync(path.join(os.tmpdir(), 'open-bridge-config-'));
+  const dir = mkdtempSync(path.join(os.tmpdir(), 'obrigde-config-'));
   const file = path.join(dir, 'config.json');
   try {
     const first = new ConfigStore(file, 'en');

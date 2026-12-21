@@ -46,8 +46,8 @@
 ## Data flow
 
 1. At launch the main process reads one upstream provider from
-   the environment (`OPEN_BRIDGE_UPSTREAM_BASE_URL` and
-   `OPEN_BRIDGE_UPSTREAM_API_KEY`), defaulting to local Ollama at
+   the environment (`OBRIDGE_UPSTREAM_BASE_URL` and
+   `OBRIDGE_UPSTREAM_API_KEY`), defaulting to local Ollama at
    `http://127.0.0.1:11434/v1`. There is no provider form in the GUI.
 2. The client app sends OpenAI-compatible requests to the local
    endpoint.
@@ -62,7 +62,7 @@ test request goes through the local HTTP endpoint itself.
 ## Storage
 
 - One JSON settings file in the Electron user-data directory
-  (normally `~/.config/open-bridge/config.json`), written with
+  (normally `~/.config/obrigde/config.json`), written with
   owner-only (`0600`) permissions.
 - Stores only the selected model, the GUI language, and the
   collapsed model-group names (so group fold state survives

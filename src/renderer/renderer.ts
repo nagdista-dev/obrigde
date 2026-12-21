@@ -6,7 +6,7 @@ import type {
   TestChatResult,
 } from '../shared/types';
 
-interface OpenBridgeApi {
+interface OBridgeApi {
   getState: () => Promise<PublicState>;
   setLanguage: (language: Language) => Promise<PublicState>;
   setSelectedModel: (model: string | null) => Promise<PublicState>;
@@ -17,7 +17,7 @@ interface OpenBridgeApi {
 
 declare global {
   interface Window {
-    openBridge: OpenBridgeApi;
+    obrigde: OBridgeApi;
   }
 }
 
@@ -111,7 +111,7 @@ const translations: Record<Language, Record<TranslationKey, string>> = {
   },
 };
 
-const api = window.openBridge;
+const api = window.obrigde;
 
 function element<T extends HTMLElement>(id: string): T {
   const found = document.getElementById(id);
@@ -347,7 +347,7 @@ element<HTMLButtonElement>('copyEndpointBtn').addEventListener('click', () => {
 
 element<HTMLButtonElement>('copyLocalKeyBtn').addEventListener('click', () => {
   void runAction(element<HTMLButtonElement>('copyLocalKeyBtn'), async () => {
-    await navigator.clipboard.writeText('open-bridge-local');
+    await navigator.clipboard.writeText('obrigde-local');
     setStatus(t('localKeyCopied'));
   });
 });

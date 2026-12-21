@@ -9,6 +9,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [0.1.0] - 2026-12-21
 
+### Changed
+
+- Renamed the product to OBridge before this first public release
+  (previously developed as "Open Bridge"); the repository, package,
+  artifact, and local key now use the `obrigde` name.
+
 ### Added
 
 - Local OpenAI-compatible bridge endpoint on `127.0.0.1` with a preferred

@@ -1,11 +1,11 @@
 [Desktop Entry]
 Type=Application
 Version=1.0
-Name=Open Bridge
+Name=OBridge
 Comment=Local OpenAI-compatible bridge to free models
-Exec=__OPEN_BRIDGE_LAUNCHER__
-Icon=open-bridge
+Exec=__OBRIDGE_LAUNCHER__
+Icon=obrigde
 Terminal=false
 Categories=Utility;Network;
-StartupWMClass=open-bridge
+StartupWMClass=obrigde
 Keywords=AI;OpenCode;endpoint;models;

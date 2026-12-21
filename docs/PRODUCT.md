@@ -1,11 +1,11 @@
 # Product
 
-Name: Open Bridge
+Name: OBridge
 
 ## Problem
 
 Apps that need AI features normally have to pay a provider API.
-Open Bridge gives any client app one local place that connects it
+OBridge gives any client app one local place that connects it
 to free models instead: it shows a local endpoint to paste into the
 client, lists free model names to copy, and provides the key to
 paste — then forwards requests to free/local providers.
@@ -29,8 +29,8 @@ responses. Any OpenAI-compatible client can use the same endpoint.
 ## Core features (v1)
 
 - Forward to one upstream OpenAI-compatible provider selected at
-  launch via environment (`OPEN_BRIDGE_UPSTREAM_BASE_URL`,
-  `OPEN_BRIDGE_UPSTREAM_API_KEY`), defaulting to a local Ollama
+  launch via environment (`OBRIDGE_UPSTREAM_BASE_URL`,
+  `OBRIDGE_UPSTREAM_API_KEY`), defaulting to a local Ollama
   endpoint. There is no provider-management form in the GUI.
 - Display models automatically, grouped by category (Ollama,
   OpenCode, upstream), each with a copy-name action: the upstream

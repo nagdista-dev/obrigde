@@ -1,9 +1,9 @@
-# Open Bridge
+# OBridge
 
-[![CI](https://github.com/nagdista-dev/open-bridge/actions/workflows/ci.yml/badge.svg)](https://github.com/nagdista-dev/open-bridge/actions/workflows/ci.yml)
+[![CI](https://github.com/nagdista-dev/obrigde/actions/workflows/ci.yml/badge.svg)](https://github.com/nagdista-dev/obrigde/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
-Open Bridge is a local Linux desktop app that lets any app use free AI
+OBridge is a local Linux desktop app that lets any app use free AI
 models through one local OpenAI-compatible endpoint — no paid provider
 API required for the free/local routes it bridges.
 
@@ -15,11 +15,11 @@ It gives your client app exactly three things to copy:
 3. **API key** — a local key the bridge replaces with the real upstream
    key before sending
 
-![Open Bridge GUI](docs/assets/screenshot.png)
+![OBridge GUI](docs/assets/screenshot.png)
 
 ## How it works
 
-Open Bridge runs a small server on `127.0.0.1` (preferred port `18080`;
+OBridge runs a small server on `127.0.0.1` (preferred port `18080`;
 if taken, another free port — the GUI always shows the actual address
 to copy). Point any OpenAI-compatible client at that address and send
 requests as usual. Routing is by model name:
@@ -38,11 +38,11 @@ remembered across launches. Streaming (`stream: true`) is supported.
 
 ## Download (AppImage)
 
-From the [latest release](https://github.com/nagdista-dev/open-bridge/releases/latest):
+From the [latest release](https://github.com/nagdista-dev/obrigde/releases/latest):
 
 ```bash
-chmod +x open-bridge-*.AppImage
-./open-bridge-*.AppImage
+chmod +x obrigde-*.AppImage
+./obrigde-*.AppImage
 ```
 
 Linux x86_64, Ubuntu first. The AppImage is unsigned; your desktop may
@@ -64,27 +64,29 @@ The upstream provider defaults to a local Ollama endpoint
 provider, set it at launch:
 
 ```bash
-OPEN_BRIDGE_UPSTREAM_BASE_URL=https://api.groq.com/openai/v1 \
-OPEN_BRIDGE_UPSTREAM_API_KEY=your-key \
+OBRIDGE_UPSTREAM_BASE_URL=https://api.groq.com/openai/v1 \
+OBRIDGE_UPSTREAM_API_KEY=your-key \
 npm start
 ```
 
-OpenCode models are found automatically (Rune CLI directory,
-`~/.opencode/bin/opencode`, or `opencode`/`opencode-cli` in your PATH).
-Set `OPENCODE_CLI_PATH=/path/to/opencode-cli` to override discovery.
+The legacy `OPEN_BRIDGE_UPSTREAM_*` variable names are still accepted
+as fallbacks. OpenCode models are found automatically (Rune CLI
+directory, `~/.opencode/bin/opencode`, or `opencode`/`opencode-cli`
+in your PATH). Set `OPENCODE_CLI_PATH=/path/to/opencode-cli` to
+override discovery.
 
 Then, in your client app:
 
-1. **Address** — paste the local endpoint copied from Open Bridge.
+1. **Address** — paste the local endpoint copied from OBridge.
 2. **Model** — paste a copied model name (exact slug, e.g.
    `opencode/big-pickle` or `ollama/qwen2.5:3b`).
-3. **API key** — paste the local key copied from Open Bridge
-   (`open-bridge-local`).
+3. **API key** — paste the local key copied from OBridge
+   (`obrigde-local`).
 
 ## App icon in the dock (source runs)
 
 When running from source, install the local desktop entry and icon
-once so GNOME shows the Open Bridge icon instead of the default
+once so GNOME shows the OBridge icon instead of the default
 Electron icon:
 
 ```bash
@@ -103,13 +105,13 @@ Then restart the app.
   never shown in the GUI, logged, or written to the settings file.
 - The settings file (selected model, language, collapsed groups) lives
   in your Electron user-data directory (normally
-  `~/.config/open-bridge/config.json`).
+  `~/.config/obrigde/config.json`).
 
 See [SECURITY.md](SECURITY.md) for reporting vulnerabilities.
 
 ## Troubleshooting
 
-- **Port already in use** — normal: Open Bridge falls back to another
+- **Port already in use** — normal: OBridge falls back to another
   free port. Always copy the address shown in the app.
 - **`npm start` shows a sandbox-helper warning** — Electron's
   `chrome-sandbox` helper is not setuid-root after a user `npm install`.

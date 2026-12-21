@@ -23,7 +23,7 @@ try {
   const properlyConfigured = stat.uid === 0 && (stat.mode & 0o4000) !== 0;
   if (!properlyConfigured) {
     console.warn(
-      'Open Bridge: Electron sandbox helper is not owned by root with mode 4755, ' +
+      'OBridge: Electron sandbox helper is not owned by root with mode 4755, ' +
         'so this source run uses --no-sandbox. Fix it once with:\n' +
         '  sudo chown root:root node_modules/electron/dist/chrome-sandbox && ' +
         'sudo chmod 4755 node_modules/electron/dist/chrome-sandbox',
