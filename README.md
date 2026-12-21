@@ -17,6 +17,14 @@ It gives your client app exactly three things to copy:
 
 ![OBridge GUI](docs/assets/screenshot.png)
 
+![OBridge in motion: loading models with a spinner and skeleton rows, copying the endpoint with check feedback, and collapsing the OpenCode model group](docs/assets/demo.gif)
+
+The interface is animated only where it helps: a spinner and skeleton
+rows while models load, a check mark when something is copied, smooth
+collapse/expand for model groups, and a pulsing server-status dot. All
+motion uses `transform`/`opacity` and is fully disabled when your OS
+requests reduced motion.
+
 ## Why use OBridge instead of a paid API?
 
 If your app needs AI features, the usual path is a paid provider API:

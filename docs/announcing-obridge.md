@@ -43,6 +43,17 @@ to another free port if needed. The GUI always shows the actual address
 to copy. Models are grouped by category (Ollama, OpenCode, upstream)
 with collapsible groups that remember their state.
 
+## New in the 0.2 series
+
+- **Windows support (0.2.0):** a per-user NSIS installer for Windows 10/11
+  x64 shipped alongside the Linux AppImage.
+- **Interface polish (0.2.1):** loading spinner and skeleton rows, copy
+  feedback on every copy button, smooth model-group collapse/expand, and
+  a pulsing server-status indicator — all `transform`/`opacity` motion
+  that switches off completely when your OS requests reduced motion.
+
+![OBridge in motion](assets/demo.gif)
+
 ## Try it
 
 Download the Linux AppImage or the Windows installer from the

@@ -7,8 +7,8 @@ OBridge is an independent community tool (MIT licensed). It is not an official O
 ## Download
 
 - Latest release: https://github.com/nagdista-dev/obrigde/releases/latest
-- v0.2.0 release: https://github.com/nagdista-dev/obrigde/releases/tag/v0.2.0
-- Files: `obrigde-0.2.0-x86_64.AppImage` (Linux x86_64) and `obrigde-0.2.0-x64.exe` (Windows NSIS installer); verify with `SHA256SUMS.txt` from the same release. The Windows installer is unsigned, so SmartScreen may require “More info → Run anyway”.
+- v0.2.1 release: https://github.com/nagdista-dev/obrigde/releases/tag/v0.2.1
+- Files: `obrigde-0.2.1-x86_64.AppImage` (Linux x86_64) and `obrigde-0.2.1-x64.exe` (Windows NSIS installer); verify with `SHA256SUMS.txt` from the same release. The Windows installer is unsigned, so SmartScreen may require “More info → Run anyway”.
 - Source: https://github.com/nagdista-dev/obrigde (run with `npm ci && npm start`, Node.js 20+)
 
 ## How to use OBridge with your app
@@ -17,7 +17,7 @@ OBridge is an independent community tool (MIT licensed). It is not an official O
 2. Copy a free model name from the grouped model list in OBridge (exact slug, for example `opencode/big-pickle`, `opencode/muse-ember-1.1-free`, `ollama/qwen2.5:3b`) and paste it as the Model in your client app.
 3. Copy the local API key shown in OBridge (`obrigde-local`) and paste it as the API key in your client app. OBridge replaces it with the real upstream key before sending.
 
-Requests to `POST /v1/chat/completions` are routed by model slug: `opencode/...` models are executed through the installed OpenCode CLI (including OpenCode's free models), `ollama/...` models go to local Ollama at `http://127.0.0.1:11434/v1`, and any other model is forwarded transparently to the upstream provider configured at launch (`OBRIDGE_UPSTREAM_BASE_URL`, `OBRIDGE_UPSTREAM_API_KEY`). Streaming (`stream: true`, SSE) is supported. `GET /v1/models` returns the combined grouped catalog.
+Requests to `POST /v1/chat/completions` are routed by model slug: `opencode/...` models are executed through the installed OpenCode CLI (including OpenCode's free models), `ollama/...` models go to local Ollama at `http://127.0.0.1:11434/v1`, and any other model is forwarded transparently to the upstream provider configured at launch (`OBRIDGE_UPSTREAM_BASE_URL`, `OBRIDGE_UPSTREAM_API_KEY`). Streaming (`stream: true`, SSE) is supported. `GET /v1/models` returns the combined grouped catalog. The GUI loads models automatically with a spinner and skeleton rows, gives check-mark feedback when values are copied, animates group collapse/expand (persisted across launches), and fully disables motion when the OS requests reduced motion.
 
 ## Key documentation
 
