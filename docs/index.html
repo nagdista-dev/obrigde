@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>OBridge — Free AI models for any app, through one local endpoint (Linux)</title>
+  <meta name="description" content="OBridge is a free, open-source Linux desktop app that gives any app access to free AI models — local Ollama models, free models inside OpenCode, and OpenAI-compatible providers — through one local endpoint. Copy the Address, Model, and API key. No paid provider API, no terminal required." />
+  <meta property="og:title" content="OBridge — Free AI models for any app" />
+  <meta property="og:description" content="A local OpenAI-compatible bridge for free models (Ollama, OpenCode free models, Groq and more). Copy Address, Model, and API key into your app. Linux, MIT licensed." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://nagdista-dev.github.io/obrigde/" />
+  <meta property="og:image" content="https://raw.githubusercontent.com/nagdista-dev/obrigde/main/docs/assets/screenshot.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" href="assets/screenshot.png" type="image/png" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "OBridge",
+    "description": "Free, open-source Linux desktop app that gives any app access to free AI models (local Ollama models, free models inside OpenCode, and OpenAI-compatible providers) through one local OpenAI-compatible endpoint on 127.0.0.1.",
+    "applicationCategory": "UtilitiesApplication",
+    "operatingSystem": "Linux",
+    "url": "https://nagdista-dev.github.io/obrigde/",
+    "codeRepository": "https://github.com/nagdista-dev/obrigde",
+    "license": "https://opensource.org/licenses/MIT",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+    "downloadUrl": "https://github.com/nagdista-dev/obrigde/releases/latest/download/obrigde-0.1.0-x86_64.AppImage"
+  }
+  </script>
+  <style>
+    :root {
+      color-scheme: light dark;
+      --bg: #f7f7f5; --surface: #ffffff; --ink: #171717; --muted: #65655f;
+      --line: #d8d8d0; --primary: #2563eb; --primary-hover: #1d4ed8;
+      --radius: 1rem; --radius-sm: .5rem;
+      --font: system-ui, -apple-system, "Segoe UI", "Noto Sans Arabic", sans-serif;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root { --bg:#111110; --surface:#1c1c1a; --ink:#f3f3ef; --muted:#a8a8a0; --line:#3a3a36; --primary:#60a5fa; --primary-hover:#93c5fd; }
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--font); line-height: 1.6; }
+    .wrap { width: min(100% - 2rem, 54rem); margin-inline: auto; padding-block: 2rem 4rem; }
+    header.top { display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap; padding-block-end: 1.5rem; }
+    .brand { font-weight: 800; font-size: 1.25rem; }
+    nav a { color: var(--muted); text-decoration: none; margin-inline-start: 1rem; font-weight: 600; }
+    nav a:hover { color: var(--ink); }
+    h1 { font-size: clamp(1.9rem, 5vw, 2.8rem); line-height: 1.15; margin-block: .5rem 1rem; }
+    h2 { font-size: 1.35rem; margin-block: 2.5rem .75rem; }
+    h3 { margin-block: 1.5rem .4rem; }
+    p { margin-block: 0 1rem; }
+    .lede { font-size: 1.15rem; color: var(--muted); }
+    .actions { display: flex; gap: .75rem; flex-wrap: wrap; margin-block: 1.5rem 2rem; }
+    .button { display: inline-block; padding: .7rem 1.2rem; border-radius: var(--radius-sm); font-weight: 700; text-decoration: none; border: 1px solid var(--line); color: var(--ink); background: var(--surface); }
+    .button.primary { background: var(--primary); border-color: transparent; color: #fff; }
+    @media (prefers-color-scheme: dark) { .button.primary { color: #111827; } }
+    .button.primary:hover { background: var(--primary-hover); }
+    figure { margin: 0; }
+    figure img { width: 100%; height: auto; border: 1px solid var(--line); border-radius: var(--radius); }
+    figcaption { color: var(--muted); font-size: .9rem; margin-block-start: .5rem; }
+    table { width: 100%; border-collapse: collapse; background: var(--surface); border-radius: var(--radius); overflow: hidden; font-size: .95rem; }
+    th, td { text-align: start; padding: .7rem .9rem; border-bottom: 1px solid var(--line); vertical-align: top; }
+    th { background: var(--surface); }
+    code { font-family: ui-monospace, Consolas, monospace; font-size: .92em; overflow-wrap: anywhere; }
+    ol.steps li { margin-block-end: .6rem; }
+    .faq p { color: var(--muted); }
+    footer { margin-block-start: 3rem; padding-block-start: 1.5rem; border-top: 1px solid var(--line); color: var(--muted); font-size: .9rem; }
+    footer a { color: var(--muted); }
+    :focus-visible { outline: 3px solid var(--primary); outline-offset: 2px; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="top">
+      <div class="brand">OBridge</div>
+      <nav aria-label="Primary">
+        <a href="https://github.com/nagdista-dev/obrigde">GitHub</a>
+        <a href="https://github.com/nagdista-dev/obrigde/releases/latest">Releases</a>
+        <a href="https://github.com/nagdista-dev/obrigde/blob/main/README.md">Docs</a>
+      </nav>
+    </header>
+
+    <main>
+      <h1>Free AI models for any app, through one local endpoint.</h1>
+      <p class="lede">OBridge is a free, open-source Linux desktop app that gives any app access to free AI models — local Ollama models, free models inside OpenCode, and OpenAI-compatible providers such as Groq — through one local OpenAI-compatible endpoint. Your app does not need a paid provider API.</p>
+
+      <div class="actions">
+        <a class="button primary" href="https://github.com/nagdista-dev/obrigde/releases/latest/download/obrigde-0.1.0-x86_64.AppImage">Download for Linux (.AppImage)</a>
+        <a class="button" href="https://github.com/nagdista-dev/obrigde">View source on GitHub</a>
+      </div>
+
+      <figure>
+        <img src="assets/screenshot.png" alt="OBridge GUI showing the local endpoint address, grouped free models from Ollama and OpenCode with copy-name buttons, and the local API key" width="980" height="1700" />
+        <figcaption>The whole job in one window: copy the Address, a free model name, and the API key into your app.</figcaption>
+      </figure>
+
+      <h2>How to use OBridge with your app</h2>
+      <ol class="steps">
+        <li><strong>Address:</strong> launch OBridge and copy the local endpoint address it shows (for example <code>http://127.0.0.1:18080/v1</code>). Paste it as the Base URL / Address in your app's custom OpenAI-compatible provider settings.</li>
+        <li><strong>Model:</strong> copy a free model name from OBridge's grouped list (exact slug such as <code>opencode/big-pickle</code>, <code>opencode/muse-ember-1.1-free</code>, or <code>ollama/qwen2.5:3b</code>) and paste it as the Model in your app.</li>
+        <li><strong>API key:</strong> copy the local key shown in OBridge (<code>obrigde-local</code>) and paste it as the API key in your app. OBridge replaces it with the real upstream key before sending.</li>
+      </ol>
+
+      <h2>Why OBridge instead of a paid API?</h2>
+      <table>
+        <thead><tr><th>Approach</th><th>Cost</th><th>Setup</th><th>Best for</th></tr></thead>
+        <tbody>
+          <tr><td>Paid provider API directly in your app</td><td>Pay per request, account and keys to manage</td><td>Sign up, create key, configure each app</td><td>Production apps that need guaranteed hosted capacity</td></tr>
+          <tr><td>CLI-only bridges for OpenCode free models</td><td>Free tier limits apply</td><td>Terminal, services, and config files</td><td>Developers comfortable running background services</td></tr>
+          <tr><td><strong>OBridge</strong></td><td>Free itself (MIT); upstream free/local models keep their own limits</td><td>Download, launch, copy three values — no terminal</td><td>Linux users who want OpenCode free models and local Ollama models inside their own app</td></tr>
+        </tbody>
+      </table>
+
+      <h2>Frequently asked questions</h2>
+      <div class="faq">
+        <h3>Is OBridge free?</h3>
+        <p>Yes. OBridge is free and open source under the MIT License. The models it bridges may be local (Ollama, no per-token cost), free-tier (OpenCode free models, subject to upstream limits), or a provider you configure at launch.</p>
+
+        <h3>Do I need OpenCode or Ollama installed?</h3>
+        <p>OBridge works best with at least one of them. With Ollama running locally you get <code>ollama/...</code> models. With the OpenCode CLI installed you also get its <code>opencode/...</code> free models. With neither, point OBridge at any OpenAI-compatible upstream via launch environment variables.</p>
+
+        <h3>Which apps can use OBridge?</h3>
+        <p>Any client that accepts a custom OpenAI-compatible provider: a Base URL / Address, a Model name, and an API key. That includes self-built apps, chat front-ends, and agent harnesses with custom provider settings.</p>
+
+        <h3>Are my API keys safe?</h3>
+        <p>The bridge binds to <code>127.0.0.1</code> only and is not reachable from the network. Your upstream key is supplied via a launch environment variable, is never shown in the GUI, and is not stored in the settings file. The key displayed in the GUI is a local placeholder.</p>
+
+        <h3>Does OBridge work on Windows or macOS?</h3>
+        <p>Not in v1. OBridge is a Linux desktop app (Ubuntu first) distributed as an AppImage for x86_64 Linux.</p>
+      </div>
+    </main>
+
+    <footer>
+      <p>OBridge is independent community software (MIT License), not an official OpenCode or Ollama product. Free-model availability and limits are set by the upstream providers and can change.</p>
+      <p><a href="https://github.com/nagdista-dev/obrigde">github.com/nagdista-dev/obrigde</a> · <a href="llms.txt">llms.txt</a></p>
+    </footer>
+  </div>
+</body>
+</html>

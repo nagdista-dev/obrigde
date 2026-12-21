@@ -17,6 +17,43 @@ It gives your client app exactly three things to copy:
 
 ![OBridge GUI](docs/assets/screenshot.png)
 
+## Why use OBridge instead of a paid API?
+
+If your app needs AI features, the usual path is a paid provider API:
+sign up, create a key, configure it in every app, and pay per request.
+OBridge exists for the cases where free or local models are enough —
+models already on your machine in Ollama, and the free models available
+inside OpenCode — but locked inside those tools' own apps.
+
+| Approach | Cost | Setup | Best for |
+|----------|------|-------|----------|
+| Paid provider API in your app | Pay per request | Account + key per app | Production apps needing guaranteed hosted capacity |
+| CLI-only OpenCode bridges | Free-tier limits apply | Terminal/services/config files | Terminal-comfortable developers |
+| **OBridge** | Free itself (MIT); upstream free/local limits apply | Download, launch, copy Address/Model/API key — no terminal | Linux users who want OpenCode free models and local Ollama models inside their own app |
+
+## Frequently asked questions
+
+**Is OBridge free?** Yes — free and open source under the MIT License.
+The models it bridges may be local (Ollama), free-tier (OpenCode free
+models, subject to upstream limits), or a provider you configure.
+
+**Do I need OpenCode or Ollama installed?** OBridge works best with at
+least one of them. With Ollama running you get `ollama/...` models;
+with the OpenCode CLI installed you also get its `opencode/...` free
+models. With neither, point OBridge at any OpenAI-compatible upstream
+via launch environment variables.
+
+**Which apps can use OBridge?** Any client that accepts a custom
+OpenAI-compatible provider (Base URL/Address, Model, API key) — a
+self-built app, a chat front-end, or an agent harness.
+
+**Does OBridge work on Windows or macOS?** Not in v1. OBridge is a
+Linux desktop app (Ubuntu first) shipped as an x86_64 AppImage.
+
+**Are my API keys safe?** The bridge binds to `127.0.0.1` only. Your
+upstream key comes from a launch environment variable, is never shown
+in the GUI, and is not stored in the settings file.
+
 ## How it works
 
 OBridge runs a small server on `127.0.0.1` (preferred port `18080`;
