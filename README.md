@@ -41,8 +41,8 @@ remembered across launches. Streaming (`stream: true`) is supported.
 From the [latest release](https://github.com/nagdista-dev/open-bridge/releases/latest):
 
 ```bash
-chmod +x "Open Bridge-0.1.0.AppImage"
-./"Open Bridge-0.1.0.AppImage"
+chmod +x open-bridge-*.AppImage
+./open-bridge-*.AppImage
 ```
 
 Linux x86_64, Ubuntu first. The AppImage is unsigned; your desktop may

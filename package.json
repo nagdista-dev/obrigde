@@ -28,6 +28,7 @@
   "build": {
     "appId": "com.openbridge.app",
     "productName": "Open Bridge",
+    "artifactName": "open-bridge-${version}-x86_64.AppImage",
     "directories": {
       "output": "release"
     },
