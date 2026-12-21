@@ -16,6 +16,7 @@ test('windows candidates prefer .exe binaries and skip .cmd shims', () => {
   const root = fs.mkdtempSync(path.join(os.tmpdir(), 'obrigde-cli-home-'));
   const saved = {
     HOME: process.env.HOME,
+    USERPROFILE: process.env.USERPROFILE,
     PATH: process.env.PATH,
     LOCALAPPDATA: process.env.LOCALAPPDATA,
     OPENCODE_CLI_PATH: process.env.OPENCODE_CLI_PATH,
@@ -29,6 +30,7 @@ test('windows candidates prefer .exe binaries and skip .cmd shims', () => {
     writeExecutable(path.join(root, '.opencode', 'bin', 'opencode.cmd'));
 
     process.env.HOME = root;
+    process.env.USERPROFILE = root;
     process.env.PATH = path.join(root, 'pathbin');
     delete process.env.LOCALAPPDATA;
     delete process.env.OPENCODE_CLI_PATH;
