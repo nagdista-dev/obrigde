@@ -21,7 +21,7 @@
     "build": "node scripts/build.mjs",
     "start": "node scripts/start.mjs",
     "test": "npm run build && node --test tests/server.test.cjs tests/modelCatalog.test.cjs tests/configStore.test.cjs",
-    "pack:linux": "npm run build && electron-builder --linux AppImage",
+    "pack:linux": "npm run build && electron-builder --linux AppImage --publish never",
     "install:desktop": "bash scripts/install-desktop-entry.sh",
     "typecheck": "tsc -p tsconfig.main.json --noEmit && tsc -p tsconfig.renderer.json --noEmit"
   },
