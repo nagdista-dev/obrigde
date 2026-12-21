@@ -7,6 +7,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.2.1] - 2026-12-21
+
+### Added
+
+- UI motion and interaction polish: loading spinner and skeleton rows for
+  model loading, copy-button feedback, animated group collapse/expand,
+  pulsing server-status dot, and fade-in for status, error, and test
+  responses. All motion uses `transform`/`opacity` only and is fully
+  disabled when the OS requests reduced motion.
+
 ## [0.2.0] - 2026-12-21
 
 ### Added

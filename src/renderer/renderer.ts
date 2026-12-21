@@ -143,16 +143,34 @@ function t(key: TranslationKey): string {
   return translations[language === 'en' ? 'en' : 'ar'][key];
 }
 
+function restartAnimation(elementToAnimate: HTMLElement, className: string): void {
+  elementToAnimate.classList.remove(className);
+  void elementToAnimate.offsetWidth;
+  elementToAnimate.classList.add(className);
+}
+
+function flashCopied(button: HTMLButtonElement): void {
+  const original = button.textContent ?? '';
+  button.textContent = '✓';
+  restartAnimation(button, 'is-copied');
+  window.setTimeout(() => {
+    button.textContent = original;
+    button.classList.remove('is-copied');
+  }, 1200);
+}
+
 function setStatus(message: string): void {
   statusText.textContent = message;
   errorBox.hidden = true;
   errorBox.textContent = '';
+  if (message) restartAnimation(statusText, 'is-entering');
 }
 
 function showError(error: unknown): void {
   statusText.textContent = '';
   errorBox.hidden = false;
   errorBox.textContent = error instanceof Error ? error.message : String(error);
+  restartAnimation(errorBox, 'is-entering');
 }
 
 function applyLanguage(): void {
@@ -162,6 +180,7 @@ function applyLanguage(): void {
   languageSelect.value = language;
 
   document.querySelectorAll<HTMLElement>('[data-i18n]').forEach((node) => {
+    if (node.classList.contains('is-copied')) return;
     const key = node.getAttribute('data-i18n') as TranslationKey | null;
     if (key && translations[language][key]) {
       node.textContent = translations[language][key];
@@ -184,10 +203,14 @@ async function runAction(
   button: HTMLButtonElement | null,
   action: () => Promise<void>,
 ): Promise<void> {
-  const previousLabel = button?.textContent ?? '';
+  const previousContent = button?.innerHTML ?? '';
   if (button) {
     button.disabled = true;
-    button.textContent = t('working');
+    button.innerHTML = '';
+    const spinner = document.createElement('span');
+    spinner.className = 'spinner';
+    spinner.setAttribute('aria-hidden', 'true');
+    button.append(spinner, document.createTextNode(t('working')));
   }
   setStatus(t('working'));
   try {
@@ -197,14 +220,31 @@ async function runAction(
   } finally {
     if (button) {
       button.disabled = false;
-      button.textContent = previousLabel;
+      button.innerHTML = previousContent;
     }
     if (state) applyLanguage();
   }
 }
 
+function showModelsSkeleton(): void {
+  modelsList.replaceChildren();
+  modelsEmpty.hidden = false;
+  modelsEmpty.textContent = '';
+  modelsList.setAttribute('aria-busy', 'true');
+  const skeleton = document.createElement('div');
+  skeleton.className = 'model-skeleton';
+  skeleton.setAttribute('aria-hidden', 'true');
+  for (let i = 0; i < 3; i += 1) {
+    const row = document.createElement('div');
+    row.className = 'skeleton-row';
+    skeleton.append(row);
+  }
+  modelsList.append(skeleton);
+}
+
 async function loadModels(button: HTMLButtonElement | null = fetchModelsBtn): Promise<void> {
   await runAction(button, async () => {
+    showModelsSkeleton();
     const result = await api.fetchModels();
     state = result.state;
     models = result.models;
@@ -225,6 +265,7 @@ function renderModels(): void {
   const currentState = state;
   selectedModelValue.textContent = currentState.selectedModel ?? '—';
   modelsList.replaceChildren();
+  modelsList.removeAttribute('aria-busy');
   modelsEmpty.hidden = models.length > 0;
   modelsEmpty.textContent = t('noModels');
 
@@ -278,10 +319,12 @@ function renderModels(): void {
     heading.append(toggle);
     section.append(heading);
 
+    const collapsible = document.createElement('div');
+    collapsible.className = `model-group-collapsible${isCollapsed ? ' collapsed' : ''}`;
+    collapsible.id = listId;
+
     const list = document.createElement('ul');
     list.className = 'model-list';
-    list.id = listId;
-    list.hidden = isCollapsed;
 
     groupModels.forEach((model) => {
       const item = document.createElement('li');
@@ -304,6 +347,7 @@ function renderModels(): void {
       const copyButton = makeButton(t('copyModel'), 'secondary', () => {
         void runAction(null, async () => {
           await navigator.clipboard.writeText(model.id);
+          flashCopied(copyButton);
           setStatus(t('modelCopied'));
         });
       });
@@ -312,7 +356,8 @@ function renderModels(): void {
       list.append(item);
     });
 
-    section.append(list);
+    collapsible.append(list);
+    section.append(collapsible);
     modelsList.append(section);
   });
 }
@@ -337,17 +382,21 @@ languageSelect.addEventListener('change', () => {
   });
 });
 
-element<HTMLButtonElement>('copyEndpointBtn').addEventListener('click', () => {
-  void runAction(element<HTMLButtonElement>('copyEndpointBtn'), async () => {
+const copyEndpointBtn = element<HTMLButtonElement>('copyEndpointBtn');
+copyEndpointBtn.addEventListener('click', () => {
+  void runAction(null, async () => {
     const value = state?.localBaseUrl ?? endpointValue.textContent ?? '';
     await navigator.clipboard.writeText(value);
+    flashCopied(copyEndpointBtn);
     setStatus(t('copied'));
   });
 });
 
-element<HTMLButtonElement>('copyLocalKeyBtn').addEventListener('click', () => {
-  void runAction(element<HTMLButtonElement>('copyLocalKeyBtn'), async () => {
+const copyLocalKeyBtn = element<HTMLButtonElement>('copyLocalKeyBtn');
+copyLocalKeyBtn.addEventListener('click', () => {
+  void runAction(null, async () => {
     await navigator.clipboard.writeText('obrigde-local');
+    flashCopied(copyLocalKeyBtn);
     setStatus(t('localKeyCopied'));
   });
 });
@@ -361,6 +410,7 @@ sendTestBtn.addEventListener('click', () => {
     const result = await api.testChat(testMessageInput.value);
     testResponse.textContent = result.content;
     testResponseWrap.hidden = false;
+    restartAnimation(testResponseWrap, 'response-enter');
     if (result.model && state) {
       state = { ...state, selectedModel: result.model };
       renderModels();

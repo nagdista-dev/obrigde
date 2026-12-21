@@ -23,6 +23,9 @@
   --radius-md: 0.75rem;
   --radius-lg: 1rem;
   --shadow-card: 0 1px 3px rgb(0 0 0 / 0.08), 0 8px 24px rgb(0 0 0 / 0.05);
+  --motion-fast: 150ms;
+  --motion-base: 250ms;
+  --ease-standard: cubic-bezier(0.2, 0.7, 0.3, 1);
 }
 
 @media (prefers-color-scheme: dark) {
@@ -49,6 +52,68 @@
 
 [hidden] {
   display: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes copy-pop {
+  0% {
+    transform: scale(0.96);
+  }
+  60% {
+    transform: scale(1.03);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes skeleton-pulse {
+  0%,
+  100% {
+    opacity: 0.45;
+  }
+  50% {
+    opacity: 0.9;
+  }
+}
+
+@keyframes dot-pulse {
+  0%,
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.55;
+    transform: scale(0.82);
+  }
 }
 
 body {
@@ -215,7 +280,7 @@ button:focus-visible {
 
 .model-group-chevron {
   display: inline-block;
-  transition: transform 150ms ease;
+  transition: transform var(--motion-fast) var(--ease-standard);
 }
 
 .model-group-chevron.collapsed {
@@ -226,10 +291,23 @@ button:focus-visible {
   transform: rotate(90deg);
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .model-group-chevron {
-    transition: none;
-  }
+.model-group-collapsible {
+  display: grid;
+  grid-template-rows: 1fr;
+  opacity: 1;
+  transition:
+    grid-template-rows var(--motion-base) var(--ease-standard),
+    opacity var(--motion-base) var(--ease-standard);
+}
+
+.model-group-collapsible.collapsed {
+  grid-template-rows: 0fr;
+  opacity: 0;
+}
+
+.model-group-collapsible > ul {
+  overflow: hidden;
+  min-height: 0;
 }
 
 .button {
@@ -239,6 +317,29 @@ button:focus-visible {
   font-weight: 650;
   padding: var(--space-sm) var(--space-md);
   cursor: pointer;
+  transition:
+    transform var(--motion-fast) var(--ease-standard),
+    opacity var(--motion-fast) var(--ease-standard);
+}
+
+.button:active:not(:disabled) {
+  transform: scale(0.97);
+}
+
+.button.is-copied {
+  animation: copy-pop var(--motion-fast) var(--ease-standard);
+}
+
+.spinner {
+  display: inline-block;
+  width: 0.95em;
+  height: 0.95em;
+  margin-inline-end: var(--space-xs);
+  border: 2px solid currentColor;
+  border-top-color: transparent;
+  border-radius: 50%;
+  vertical-align: -0.15em;
+  animation: spin 700ms linear infinite;
 }
 
 .button:disabled {
@@ -327,6 +428,7 @@ button:focus-visible {
 
 .dot.running {
   background: var(--color-success);
+  animation: dot-pulse 2000ms ease-in-out infinite;
 }
 
 .status {
@@ -334,6 +436,25 @@ button:focus-visible {
   margin: 0;
   color: var(--color-success);
   font-weight: 600;
+}
+
+.status.is-entering,
+.error-box.is-entering,
+.response-enter {
+  animation: fade-up var(--motion-base) var(--ease-standard);
+}
+
+.model-skeleton {
+  display: grid;
+  gap: var(--space-sm);
+}
+
+.skeleton-row {
+  height: 3.2rem;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-surface-muted);
+  animation: skeleton-pulse 1200ms ease-in-out infinite;
 }
 
 .error-box {
