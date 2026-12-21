@@ -3,7 +3,7 @@
 [![CI](https://github.com/nagdista-dev/obrigde/actions/workflows/ci.yml/badge.svg)](https://github.com/nagdista-dev/obrigde/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
-OBridge is a local Linux desktop app that lets any app use free AI
+OBridge is a local Linux/Windows desktop app that lets any app use free AI
 models through one local OpenAI-compatible endpoint — no paid provider
 API required for the free/local routes it bridges.
 
@@ -47,8 +47,9 @@ via launch environment variables.
 OpenAI-compatible provider (Base URL/Address, Model, API key) — a
 self-built app, a chat front-end, or an agent harness.
 
-**Does OBridge work on Windows or macOS?** Not in v1. OBridge is a
-Linux desktop app (Ubuntu first) shipped as an x86_64 AppImage.
+**Does OBridge work on Windows or macOS?** Windows is supported from
+v0.2.0 (x64 NSIS installer). Linux (Ubuntu first) ships as an x86_64
+AppImage. macOS is not supported yet.
 
 **Are my API keys safe?** The bridge binds to `127.0.0.1` only. Your
 upstream key comes from a launch environment variable, is never shown
@@ -73,23 +74,31 @@ Models load automatically in the GUI, grouped by category (Ollama,
 OpenCode, upstream). Groups can be collapsed, and that state is
 remembered across launches. Streaming (`stream: true`) is supported.
 
-## Download (AppImage)
+## Download
 
-From the [latest release](https://github.com/nagdista-dev/obrigde/releases/latest):
+From the [latest release](https://github.com/nagdista-dev/obrigde/releases/latest),
+verify downloads with `SHA256SUMS.txt` from the same release.
+
+**Linux (AppImage, x86_64, Ubuntu first):**
 
 ```bash
 chmod +x obrigde-*.AppImage
 ./obrigde-*.AppImage
 ```
 
-Linux x86_64, Ubuntu first. The AppImage is unsigned; your desktop may
-ask you to confirm running an app from a download — that is normal for
-community releases. Verify downloads with `SHA256SUMS.txt` from the
-same release.
+The AppImage is unsigned; your desktop may ask you to confirm running
+an app from a download — that is normal for community releases.
+
+**Windows (x64 installer, from v0.2.0):** download `obrigde-*-x64.exe`
+and run it (per-user install, no administrator rights needed). The
+installer is unsigned, so Windows SmartScreen may show a blue warning:
+choose **More info → Run anyway** to continue. The bridge itself only
+listens on `127.0.0.1`, but review any installer you download before
+running it.
 
 ## Run from source
 
-Requires Linux, Node.js 20+, and npm:
+Requires Linux or Windows, Node.js 20+, and npm:
 
 ```bash
 npm ci
@@ -107,9 +116,11 @@ npm start
 ```
 
 The legacy `OPEN_BRIDGE_UPSTREAM_*` variable names are still accepted
-as fallbacks. OpenCode models are found automatically (Rune CLI
-directory, `~/.opencode/bin/opencode`, or `opencode`/`opencode-cli`
-in your PATH). Set `OPENCODE_CLI_PATH=/path/to/opencode-cli` to
+as fallbacks. OpenCode models are found automatically (the official
+OpenCode CLI binary — on Windows typically
+`%USERPROFILE%\.opencode\bin\opencode.exe` — or `opencode`/`opencode-cli`
+in your PATH; `.cmd` npm shims are skipped). Set
+`OPENCODE_CLI_PATH=/path/to/opencode-cli` (or `.exe` on Windows) to
 override discovery.
 
 Then, in your client app:
@@ -120,7 +131,7 @@ Then, in your client app:
 3. **API key** — paste the local key copied from OBridge
    (`obrigde-local`).
 
-## App icon in the dock (source runs)
+## App icon in the dock (Linux source runs)
 
 When running from source, install the local desktop entry and icon
 once so GNOME shows the OBridge icon instead of the default
@@ -155,9 +166,15 @@ See [SECURITY.md](SECURITY.md) for reporting vulnerabilities.
   The launcher falls back to `--no-sandbox` for source runs. Fix it once
   with `sudo chown root:root node_modules/electron/dist/chrome-sandbox && sudo chmod 4755 node_modules/electron/dist/chrome-sandbox`,
   or just use the AppImage.
+- **Windows SmartScreen warning** — the installer is unsigned (no paid
+  code-signing certificate yet). Verify the download with
+  `SHA256SUMS.txt`, then choose **More info → Run anyway**.
 - **No models listed** — Ollama may not be running and the OpenCode CLI
   may not be installed/found. The endpoint and key are still shown;
   start Ollama (`ollama serve`) or install OpenCode, then reopen the app.
+  On Windows, make sure the OpenCode CLI is the real `.exe` binary
+  (official installer) rather than an npm `.cmd` shim, or point
+  `OPENCODE_CLI_PATH` at the `.exe` directly.
 - **GPU/VSync errors in the terminal** — harmless graphics-driver noise
   from Electron; the app still runs.
 
@@ -166,7 +183,8 @@ See [SECURITY.md](SECURITY.md) for reporting vulnerabilities.
 ```bash
 npm test          # unit + bridge tests (fake upstreams, no network)
 npm run typecheck
-npm run pack:linux
+npm run pack:linux   # Linux AppImage
+npm run pack:win     # Windows NSIS installer (run on Windows)
 ```
 
 See [CONTRIBUTING.md](CONTRIBUTING.md) and `docs/ARCHITECTURE.md`.

@@ -2,7 +2,7 @@
 
 ## Platform
 
-- Ubuntu/Linux desktop app only.
+- Linux (Ubuntu first) and Windows x64 desktop app.
 - Electron app: Chromium GUI (vanilla TypeScript + HTML/CSS) plus a
   Node.js main process that runs the local bridge server.
 - No separate server framework: the bridge uses Node's built-in
@@ -15,7 +15,10 @@
 - Preload bridge with `contextIsolation: true`, `nodeIntegration:
   false`, and `sandbox: true`; the renderer never accesses Node,
   files, or provider keys directly.
-- Packaging: `electron-builder` producing a Linux AppImage.
+- Packaging: `electron-builder` producing a Linux AppImage and a Windows
+  NSIS installer (per-user, unsigned in v0.2.0). Windows builds run on
+  `windows-latest` GitHub runners; the release workflow merges both
+  platforms' artifacts plus `SHA256SUMS.txt` into one GitHub release.
 
 ## Local endpoint
 
@@ -30,10 +33,13 @@
   deduplicated.
 - `POST /v1/chat/completions` routing by requested model:
   - `opencode/<model>`: executed locally via `opencode run
-    --model <model>` from the installed OpenCode CLI (found in the
-    Rune CLI directory or `OPENCODE_CLI_PATH`); messages are
-    flattened to one prompt and the reply is returned as a normal
-    (or SSE, when `stream: true`) chat completion.
+    --model <model>` from the installed OpenCode CLI (discovered via
+    `OPENCODE_CLI_PATH`, the Rune CLI directory, the official
+    `~/.opencode/bin` binary — `.exe` on Windows — or PATH `.exe`
+    candidates; `.cmd` shims are skipped and every candidate is
+    probed with `models` before use); messages are flattened to one
+    prompt and the reply is returned as a normal (or SSE, when
+    `stream: true`) chat completion.
   - `ollama/<model>`: forwarded to local Ollama
     (`http://127.0.0.1:11434/v1`) with the bare model id.
   - anything else: forwarded unchanged to the upstream provider

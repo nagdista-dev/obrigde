@@ -1,6 +1,6 @@
 {
   "name": "obrigde",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "license": "MIT",
   "author": {
     "name": "Mahmoud Elnagdy"
@@ -20,21 +20,23 @@
   "scripts": {
     "build": "node scripts/build.mjs",
     "start": "node scripts/start.mjs",
-    "test": "npm run build && node --test tests/server.test.cjs tests/modelCatalog.test.cjs tests/configStore.test.cjs",
+    "test": "npm run build && node --test tests/server.test.cjs tests/modelCatalog.test.cjs tests/configStore.test.cjs tests/opencodeClient.test.cjs",
     "pack:linux": "npm run build && electron-builder --linux AppImage --publish never",
+    "pack:win": "npm run build && electron-builder --win nsis --publish never",
     "install:desktop": "bash scripts/install-desktop-entry.sh",
     "typecheck": "tsc -p tsconfig.main.json --noEmit && tsc -p tsconfig.renderer.json --noEmit"
   },
   "build": {
     "appId": "com.obridge.app",
     "productName": "OBridge",
-    "artifactName": "obrigde-${version}-x86_64.AppImage",
+    "artifactName": "${name}-${version}-${arch}.${ext}",
     "directories": {
       "output": "release"
     },
     "files": [
       "dist/**",
       "assets/icon.png",
+      "assets/icon.ico",
       "package.json"
     ],
     "linux": {
@@ -51,6 +53,23 @@
         }
       },
       "syncDesktopName": true
+    },
+    "win": {
+      "target": [
+        "nsis"
+      ],
+      "icon": "build/icon.ico",
+      "requestedExecutionLevel": "asInvoker"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "OBridge",
+      "installerIcon": "build/icon.ico",
+      "uninstallerIcon": "build/icon.ico"
     }
   },
   "dependencies": {},

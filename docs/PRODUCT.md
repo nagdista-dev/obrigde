@@ -12,7 +12,7 @@ paste — then forwards requests to free/local providers.
 
 ## Users
 
-- Anyone running Linux (Ubuntu first) who has a client app that
+- Anyone running Linux (Ubuntu first) or Windows who has a client app that
   can use an OpenAI-compatible API and wants free models instead
   of a paid provider.
 - Users who are not comfortable with a terminal (GUI-first flow),
@@ -43,7 +43,7 @@ responses. Any OpenAI-compatible client can use the same endpoint.
 - Route chat requests by model: `opencode/...` via the OpenCode
   CLI, `ollama/...` to local Ollama, anything else to the upstream.
 - Test a connection and/or send a test request from the GUI.
-- Desktop app for Linux (Ubuntu first).
+- Desktop app for Linux (Ubuntu first) and Windows (x64 NSIS installer).
 - GUI in Arabic and English, with RTL (Arabic) and LTR (English)
   layouts.
 - Settings stay on the user's own device; the upstream key comes
@@ -57,7 +57,7 @@ responses. Any OpenAI-compatible client can use the same endpoint.
 - Adapters for APIs that are not OpenAI-compatible.
 - Complex usage tracking or advanced routing/fallback between
   providers.
-- Windows and macOS builds.
+- macOS builds.
 
 ## Success criteria
 
@@ -72,7 +72,8 @@ request through the local endpoint, and receive a reply.
 - Internet is required only to reach a cloud provider. A local
   provider (for example Ollama) can work without external internet.
 - No accounts, registration, or paid services in v1.
-- Linux AppImage releases on GitHub (x86_64).
+- GitHub releases: Linux AppImage and Windows NSIS installer (x86_64/x64).
+  The Windows installer is unsigned; SmartScreen steps are documented.
 - Local endpoint: bound to localhost only. Preferred fixed port
   `18080`; if it is occupied, the app falls back to another free
   port. The GUI always shows the actual address for copying.

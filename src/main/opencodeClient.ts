@@ -18,7 +18,7 @@ function isExecutable(filePath: string): boolean {
  * CLI, so candidates are probed with `models` before being trusted
  * (see listOpencodeModels).
  */
-export function findOpencodeCliCandidates(): string[] {
+export function findOpencodeCliCandidates(platform: NodeJS.Platform = process.platform): string[] {
   const override = process.env.OPENCODE_CLI_PATH?.trim();
   if (override) return [override];
 
@@ -27,11 +27,12 @@ export function findOpencodeCliCandidates(): string[] {
   const add = (candidate: string) => {
     if (candidate && !candidates.includes(candidate)) candidates.push(candidate);
   };
+  const isWindows = platform === 'win32';
 
   const runeCliBase = path.join(home, '.local', 'share', 'rune-opencode.stable', 'cli');
   try {
     readdirSync(runeCliBase)
-      .map((name) => path.join(runeCliBase, name, 'opencode-cli'))
+      .map((name) => path.join(runeCliBase, name, isWindows ? 'opencode-cli.exe' : 'opencode-cli'))
       .filter((candidate) => isExecutable(candidate))
       .sort((a, b) => {
         try {
@@ -45,24 +46,47 @@ export function findOpencodeCliCandidates(): string[] {
     // No Rune CLI directory; try the other common locations below.
   }
 
-  [
-    path.join(home, '.opencode', 'bin', 'opencode'),
-    '/usr/local/bin/opencode-cli',
-    '/usr/local/bin/opencode',
-    '/usr/bin/opencode-cli',
-  ].forEach((candidate) => {
-    if (isExecutable(candidate)) add(candidate);
-  });
+  if (isWindows) {
+    // Official CLI installs put a real .exe under ~/.opencode/bin.
+    // npm .cmd/.bat shims are skipped on purpose: Node's execFile
+    // refuses to spawn them directly.
+    const localAppData = process.env.LOCALAPPDATA?.trim();
+    const knownLocations = [
+      path.join(home, '.opencode', 'bin', 'opencode.exe'),
+      path.join(home, '.opencode', 'bin', 'opencode-cli.exe'),
+      ...(localAppData
+        ? [
+            path.join(localAppData, 'Programs', 'opencode', 'opencode.exe'),
+            path.join(localAppData, 'Programs', 'opencode-cli', 'opencode-cli.exe'),
+          ]
+        : []),
+    ];
+    knownLocations.forEach((candidate) => {
+      if (isExecutable(candidate)) add(candidate);
+    });
+  } else {
+    [
+      path.join(home, '.opencode', 'bin', 'opencode'),
+      '/usr/local/bin/opencode-cli',
+      '/usr/local/bin/opencode',
+      '/usr/bin/opencode-cli',
+    ].forEach((candidate) => {
+      if (isExecutable(candidate)) add(candidate);
+    });
+  }
 
+  const pathNames = isWindows
+    ? ['opencode.exe', 'opencode-cli.exe']
+    : ['opencode-cli', 'opencode'];
   for (const dir of (process.env.PATH ?? '').split(path.delimiter)) {
     if (!dir) continue;
-    for (const name of ['opencode-cli', 'opencode']) {
+    for (const name of pathNames) {
       const candidate = path.join(dir, name);
       if (isExecutable(candidate)) add(candidate);
     }
   }
 
-  if (candidates.length === 0) candidates.push('opencode-cli');
+  if (candidates.length === 0) candidates.push(isWindows ? 'opencode.exe' : 'opencode-cli');
   return candidates;
 }
 

@@ -7,6 +7,21 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.2.0] - 2026-12-21
+
+### Added
+
+- Windows support: x64 NSIS installer builds on native Windows GitHub
+  runners, shipped alongside the Linux AppImage in each release.
+- Windows OpenCode CLI discovery (`.exe` binaries under
+  `%USERPROFILE%\.opencode\bin` and PATH; `.cmd` shims are skipped).
+
+### Notes
+
+- The Windows installer is unsigned for now; SmartScreen may require
+  choosing “More info → Run anyway” after verifying the checksum in
+  `SHA256SUMS.txt`.
+
 ## [0.1.0] - 2026-12-21
 
 ### Changed

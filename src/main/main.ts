@@ -223,7 +223,10 @@ function createWindow(): void {
     minWidth: 720,
     minHeight: 560,
     title: 'OBridge',
-    icon: path.join(__dirname, '../../assets/icon.png'),
+    icon: path.join(
+      __dirname,
+      process.platform === 'win32' ? '../../assets/icon.ico' : '../../assets/icon.png',
+    ),
     autoHideMenuBar: true,
     backgroundColor: '#f7f7f5',
     webPreferences: {

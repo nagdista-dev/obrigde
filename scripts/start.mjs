@@ -17,21 +17,23 @@ if (build.status !== 0) {
 }
 
 const args = ['.'];
-const sandboxHelper = path.join(path.dirname(electronBinary), 'chrome-sandbox');
-try {
-  const stat = statSync(sandboxHelper);
-  const properlyConfigured = stat.uid === 0 && (stat.mode & 0o4000) !== 0;
-  if (!properlyConfigured) {
-    console.warn(
-      'OBridge: Electron sandbox helper is not owned by root with mode 4755, ' +
-        'so this source run uses --no-sandbox. Fix it once with:\n' +
-        '  sudo chown root:root node_modules/electron/dist/chrome-sandbox && ' +
-        'sudo chmod 4755 node_modules/electron/dist/chrome-sandbox',
-    );
-    args.push('--no-sandbox');
+if (process.platform !== 'win32') {
+  const sandboxHelper = path.join(path.dirname(electronBinary), 'chrome-sandbox');
+  try {
+    const stat = statSync(sandboxHelper);
+    const properlyConfigured = stat.uid === 0 && (stat.mode & 0o4000) !== 0;
+    if (!properlyConfigured) {
+      console.warn(
+        'OBridge: Electron sandbox helper is not owned by root with mode 4755, ' +
+          'so this source run uses --no-sandbox. Fix it once with:\n' +
+          '  sudo chown root:root node_modules/electron/dist/chrome-sandbox && ' +
+          'sudo chmod 4755 node_modules/electron/dist/chrome-sandbox',
+      );
+      args.push('--no-sandbox');
+    }
+  } catch {
+    // No helper file: let Electron/Chromium decide its default behaviour.
   }
-} catch {
-  // No helper file: let Electron/Chromium decide its default behaviour.
 }
 
 args.push(...process.argv.slice(2));

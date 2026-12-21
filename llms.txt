@@ -1,14 +1,14 @@
 # OBridge
 
-> OBridge is a free, open-source Linux desktop app that gives any app access to free AI models (local Ollama models, free models inside OpenCode, and any OpenAI-compatible provider such as Groq) through one local OpenAI-compatible endpoint on 127.0.0.1 — so the app does not need a paid provider API. The GUI shows exactly three copyable values for a client app: the endpoint Address, free model names, and the local API key.
+> OBridge is a free, open-source Linux/Windows desktop app that gives any app access to free AI models (local Ollama models, free models inside OpenCode, and any OpenAI-compatible provider such as Groq) through one local OpenAI-compatible endpoint on 127.0.0.1 — so the app does not need a paid provider API. The GUI shows exactly three copyable values for a client app: the endpoint Address, free model names, and the local API key.
 
-OBridge is an independent community tool (MIT licensed). It is not an official OpenCode or Ollama product. It runs locally on Linux (Ubuntu first), needs no account, and binds only to localhost. The bridge prefers port 18080 and falls back to another free port; the GUI always displays the actual address to copy.
+OBridge is an independent community tool (MIT licensed). It is not an official OpenCode or Ollama product. It runs locally on Linux (Ubuntu first) and Windows 10/11 (x64), needs no account, and binds only to localhost. The bridge prefers port 18080 and falls back to another free port; the GUI always displays the actual address to copy.
 
 ## Download
 
-- Latest release (AppImage): https://github.com/nagdista-dev/obrigde/releases/latest
-- v0.1.0 release: https://github.com/nagdista-dev/obrigde/releases/tag/v0.1.0
-- AppImage file: `obrigde-0.1.0-x86_64.AppImage` (Linux x86_64, ~116 MB, verify with `SHA256SUMS.txt` from the same release)
+- Latest release: https://github.com/nagdista-dev/obrigde/releases/latest
+- v0.2.0 release: https://github.com/nagdista-dev/obrigde/releases/tag/v0.2.0
+- Files: `obrigde-0.2.0-x86_64.AppImage` (Linux x86_64) and `obrigde-0.2.0-x64.exe` (Windows NSIS installer); verify with `SHA256SUMS.txt` from the same release. The Windows installer is unsigned, so SmartScreen may require “More info → Run anyway”.
 - Source: https://github.com/nagdista-dev/obrigde (run with `npm ci && npm start`, Node.js 20+)
 
 ## How to use OBridge with your app
@@ -38,6 +38,6 @@ Requests to `POST /v1/chat/completions` are routed by model slug: `opencode/...`
 
 **Is my API key safe?** The bridge binds to 127.0.0.1 only. Your upstream key is supplied via a launch environment variable, is never shown in the GUI, and is not stored in the settings file. The key displayed in the GUI is a local placeholder.
 
-**Does OBridge work on Windows or macOS?** No — v1 is Linux only (Ubuntu first). The OpenAI-compatible protocol it exposes is platform-neutral, but the app ships for Linux.
+**Does OBridge work on Windows or macOS?** Windows is supported from v0.2.0 (x64 NSIS installer). Linux (Ubuntu first) ships as an x86_64 AppImage. macOS is not supported yet.
 
 **Why not call the free provider API directly?** Free OpenCode models are meant to be used from inside OpenCode, and each provider has its own endpoint/model naming. OBridge runs requests through your installed OpenCode CLI or local Ollama and gives your app one standard local endpoint instead.

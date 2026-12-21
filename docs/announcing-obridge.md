@@ -45,10 +45,12 @@ with collapsible groups that remember their state.
 
 ## Try it
 
-Download the Linux AppImage from the
+Download the Linux AppImage or the Windows installer from the
 [latest release](https://github.com/nagdista-dev/obrigde/releases/latest),
 run it, copy the three values into your app, and send a test request.
-Prefer source? `npm ci && npm start` (Node.js 20+).
+(The Windows installer is unsigned, so SmartScreen may ask you to
+confirm running it.) Prefer source? `npm ci && npm start`
+(Node.js 20+).
 
 OBridge is free and open source under the MIT License. It is an
 independent community tool, not an official OpenCode or Ollama product,

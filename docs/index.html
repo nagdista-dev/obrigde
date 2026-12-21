@@ -3,10 +3,10 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>OBridge — Free AI models for any app, through one local endpoint (Linux)</title>
-  <meta name="description" content="OBridge is a free, open-source Linux desktop app that gives any app access to free AI models — local Ollama models, free models inside OpenCode, and OpenAI-compatible providers — through one local endpoint. Copy the Address, Model, and API key. No paid provider API, no terminal required." />
+  <title>OBridge — Free AI models for any app, through one local endpoint (Linux & Windows)</title>
+  <meta name="description" content="OBridge is a free, open-source Linux/Windows desktop app that gives any app access to free AI models — local Ollama models, free models inside OpenCode, and OpenAI-compatible providers — through one local endpoint. Copy the Address, Model, and API key. No paid provider API, no terminal required." />
   <meta property="og:title" content="OBridge — Free AI models for any app" />
-  <meta property="og:description" content="A local OpenAI-compatible bridge for free models (Ollama, OpenCode free models, Groq and more). Copy Address, Model, and API key into your app. Linux, MIT licensed." />
+  <meta property="og:description" content="A local OpenAI-compatible bridge for free models (Ollama, OpenCode free models, Groq and more). Copy Address, Model, and API key into your app. Linux & Windows, MIT licensed." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://nagdista-dev.github.io/obrigde/" />
   <meta property="og:image" content="https://raw.githubusercontent.com/nagdista-dev/obrigde/main/docs/assets/screenshot.png" />
@@ -19,12 +19,12 @@
     "name": "OBridge",
     "description": "Free, open-source Linux desktop app that gives any app access to free AI models (local Ollama models, free models inside OpenCode, and OpenAI-compatible providers) through one local OpenAI-compatible endpoint on 127.0.0.1.",
     "applicationCategory": "UtilitiesApplication",
-    "operatingSystem": "Linux",
+    "operatingSystem": "Linux, Windows",
     "url": "https://nagdista-dev.github.io/obrigde/",
     "codeRepository": "https://github.com/nagdista-dev/obrigde",
     "license": "https://opensource.org/licenses/MIT",
     "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
-    "downloadUrl": "https://github.com/nagdista-dev/obrigde/releases/latest/download/obrigde-0.1.0-x86_64.AppImage"
+    "downloadUrl": "https://github.com/nagdista-dev/obrigde/releases/latest"
   }
   </script>
   <style>
@@ -82,10 +82,11 @@
 
     <main>
       <h1>Free AI models for any app, through one local endpoint.</h1>
-      <p class="lede">OBridge is a free, open-source Linux desktop app that gives any app access to free AI models — local Ollama models, free models inside OpenCode, and OpenAI-compatible providers such as Groq — through one local OpenAI-compatible endpoint. Your app does not need a paid provider API.</p>
+      <p class="lede">OBridge is a free, open-source Linux/Windows desktop app that gives any app access to free AI models — local Ollama models, free models inside OpenCode, and OpenAI-compatible providers such as Groq — through one local OpenAI-compatible endpoint. Your app does not need a paid provider API.</p>
 
       <div class="actions">
-        <a class="button primary" href="https://github.com/nagdista-dev/obrigde/releases/latest/download/obrigde-0.1.0-x86_64.AppImage">Download for Linux (.AppImage)</a>
+        <a class="button primary" href="https://github.com/nagdista-dev/obrigde/releases/latest/download/obrigde-0.2.0-x86_64.AppImage">Download for Linux (.AppImage)</a>
+        <a class="button" href="https://github.com/nagdista-dev/obrigde/releases/latest/download/obrigde-0.2.0-x64.exe">Download for Windows (.exe)</a>
         <a class="button" href="https://github.com/nagdista-dev/obrigde">View source on GitHub</a>
       </div>
 
@@ -107,7 +108,7 @@
         <tbody>
           <tr><td>Paid provider API directly in your app</td><td>Pay per request, account and keys to manage</td><td>Sign up, create key, configure each app</td><td>Production apps that need guaranteed hosted capacity</td></tr>
           <tr><td>CLI-only bridges for OpenCode free models</td><td>Free tier limits apply</td><td>Terminal, services, and config files</td><td>Developers comfortable running background services</td></tr>
-          <tr><td><strong>OBridge</strong></td><td>Free itself (MIT); upstream free/local models keep their own limits</td><td>Download, launch, copy three values — no terminal</td><td>Linux users who want OpenCode free models and local Ollama models inside their own app</td></tr>
+          <tr><td><strong>OBridge</strong></td><td>Free itself (MIT); upstream free/local models keep their own limits</td><td>Download, launch, copy three values — no terminal</td><td>Linux and Windows users who want OpenCode free models and local Ollama models inside their own app</td></tr>
         </tbody>
       </table>
 
@@ -126,7 +127,7 @@
         <p>The bridge binds to <code>127.0.0.1</code> only and is not reachable from the network. Your upstream key is supplied via a launch environment variable, is never shown in the GUI, and is not stored in the settings file. The key displayed in the GUI is a local placeholder.</p>
 
         <h3>Does OBridge work on Windows or macOS?</h3>
-        <p>Not in v1. OBridge is a Linux desktop app (Ubuntu first) distributed as an AppImage for x86_64 Linux.</p>
+        <p>Windows is supported from v0.2.0 (x64 NSIS installer; the unsigned installer may trigger a SmartScreen prompt — choose “More info → Run anyway” after verifying the download checksum). Linux (Ubuntu first) ships as an x86_64 AppImage. macOS is not supported yet.</p>
       </div>
     </main>
 
